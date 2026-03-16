@@ -1,6 +1,6 @@
 # DBT Landing-page Attribution vs Spend and Purchase Date
 
-Simplified **Kimball-style** marketing data warehouse on **BigQuery**, orchestrated with **dbt**. Built for agency use (e.g. [Wpromote](https://www.wpromote.com/)): one pipeline, configurable per client, with sources, tests, docs, snapshots, and marts.
+Simplified **Kimball-style** marketing data warehouse on **BigQuery**, orchestrated with **dbt**. Built for agency use: one pipeline, configurable per client, with sources, tests, docs, snapshots, and marts.
 
 ## What’s included
 
