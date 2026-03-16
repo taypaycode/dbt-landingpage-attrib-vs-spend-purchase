@@ -1,0 +1,47 @@
+# dbt_project.yml
+# Marketing Kimball DWH — single pipeline, configurable per client (e.g. Wpromote).
+# Run: dbt deps && dbt run && dbt test && dbt docs generate
+
+name: marketing_kimball
+version: "1.0.0"
+config-version: 2
+profile: marketing_kimball
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Override per client: project + raw/silver/gold datasets
+  bq_project: "your-gcp-project"
+  raw_dataset: "raw_marketing"
+  silver_dataset: "silver"
+  gold_dataset: "gold"
+  # Optional: min date for facts (reduces scan)
+  min_date: "2023-01-01"
+
+models:
+  marketing_kimball:
+    staging:
+      +schema: "{{ var('silver_dataset') }}"
+      +materialized: view
+    intermediate:
+      +schema: "{{ var('silver_dataset') }}"
+      +materialized: table
+    marts:
+      +schema: "{{ var('gold_dataset') }}"
+      +materialized: table
+
+seeds:
+  marketing_kimball:
+    +schema: "{{ var('silver_dataset') }}"
+
+snapshots:
+  marketing_kimball:
+    +schema: "{{ var('silver_dataset') }}"
+    +target_schema: "{{ var('silver_dataset') }}"

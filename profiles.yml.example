@@ -1,0 +1,19 @@
+# Copy to profiles.yml and set project/dataset. Do not commit profiles.yml if it contains real IDs.
+
+marketing_kimball:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "your-gcp-project"
+      dataset: "marketing_dwh"
+      threads: 4
+      timeout_seconds: 300
+    prod:
+      type: bigquery
+      method: oauth
+      project: "your-gcp-project"
+      dataset: "marketing_dwh"
+      threads: 4
+      timeout_seconds: 600

@@ -1,0 +1,27 @@
+# models/marts/schema.yml
+# Marts are BI-ready; test key columns.
+
+version: 2
+
+models:
+  - name: mart_orders
+    description: Orders mart for Looker/BI; revenue by date, landing page, source, campaign.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: revenue_usd
+        tests: [not_null]
+  - name: mart_fb_spend
+    description: Facebook spend mart for performance reporting.
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: spend
+        tests: [not_null]
+  - name: mart_combined
+    description: Cross-channel attribution (orders + pageviews by source).
+    columns:
+      - name: date_key
+        tests: [not_null]
+      - name: source_key
+        tests: [not_null]

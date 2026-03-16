@@ -1,0 +1,58 @@
+# models/sources.yml
+# Raw source definitions — used for freshness and source tests.
+# Wpromote: point to client-specific raw datasets (e.g. hevo, fivetran).
+
+version: 2
+
+sources:
+  - name: raw_marketing
+    description: Raw marketing data (AnyTrack, Hevo, or similar). Override database/schema per client.
+    database: "{{ var('bq_project') }}"
+    schema: "{{ var('raw_dataset') }}"
+    tables:
+      - name: anytrack_purchase
+        description: Purchase events with attribution (source, campaign, landing_page).
+        freshness:
+          warn_after: { count: 24, period: hour }
+          error_after: { count: 48, period: hour }
+        columns:
+          - name: eventtime
+            description: Event timestamp.
+          - name: eventvalue
+            description: Revenue or value.
+          - name: landing_page_path
+          - name: mainattribution
+          - name: customparams
+          - name: location
+      - name: anytrack_advpageview
+        description: Ad-attributed pageview events.
+        freshness:
+          warn_after: { count: 24, period: hour }
+        columns:
+          - name: eventtime
+          - name: landing_page_path
+          - name: mainattribution
+          - name: customparams
+      - name: ad_insights
+        description: Facebook Ads API ad insights (spend, impressions, clicks).
+        freshness:
+          warn_after: { count: 12, period: hour }
+        columns:
+          - name: date_start
+          - name: account_name
+          - name: campaign_name
+          - name: ad_name
+          - name: spend
+          - name: impressions
+          - name: clicks
+      - name: ad_insights_unified
+        description: Optional unified ad insights (current + backup). Use if present.
+        loaded_at_field: date_start
+        columns:
+          - name: date_start
+          - name: account_name
+          - name: campaign_name
+          - name: ad_name
+          - name: spend
+          - name: impressions
+          - name: clicks

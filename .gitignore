@@ -1,0 +1,67 @@
+# BigQuery and data engineering
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Credentials and secrets
+*.json
+profiles.yml
+!profiles.yml.example
+service-account-*.json
+credentials/
+.env
+.env.local
+.env.production
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.temp
+
+# PowerShell and script artifacts
+*.ps1~
+.ps1.swp
+
+# Logs
+*.log
+logs/
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# BigQuery cache files
+.bigquery/
+query_cache/
+
+# Data files (don't commit actual data)
+*.csv
+*.parquet
+*.avro
+data/
+datasets/
+
+# Compiled files
+*.pyc
+__pycache__/
+*.pyo
+
+# Documentation builds
+docs/_build/
+site/
+001-dbt-as-orchestrator
+
+# Test outputs
+test_results/
+coverage/
+

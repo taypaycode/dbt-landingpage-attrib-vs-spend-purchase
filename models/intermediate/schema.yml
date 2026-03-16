@@ -1,0 +1,56 @@
+# models/intermediate/schema.yml
+# Tests and docs for dimensions and facts.
+
+version: 2
+
+models:
+  - name: dim_date
+    description: Conformed date dimension for reporting.
+    columns:
+      - name: date_key
+        description: Primary key; calendar date.
+        tests: [unique, not_null]
+  - name: dim_source
+    description: Traffic source dimension with category and platform.
+    columns:
+      - name: source_key
+        description: Surrogate key for source.
+        tests: [unique, not_null]
+  - name: dim_landing_page
+    description: Landing page dimension.
+    columns:
+      - name: lp_key
+        description: Surrogate key for landing page.
+        tests: [unique, not_null]
+  - name: dim_campaign
+    description: Campaign dimension.
+    columns:
+      - name: campaign_key
+        description: Surrogate key for campaign.
+        tests: [unique, not_null]
+  - name: fact_orders_daily
+    description: Daily order facts; grain (date_key, lp_key, source_key, campaign_key, ad_name_key).
+    columns:
+      - name: date_key
+        tests: [not_null, relationships:
+            { to: ref('dim_date'), field: date_key }]
+      - name: lp_key
+        tests: [relationships: { to: ref('dim_landing_page'), field: lp_key }]
+      - name: source_key
+        tests: [relationships: { to: ref('dim_source'), field: source_key }]
+      - name: campaign_key
+        tests: [relationships: { to: ref('dim_campaign'), field: campaign_key }]
+      - name: revenue_usd
+        tests: [not_null]
+  - name: fact_fb_spend_daily
+    description: Daily Facebook spend by campaign and ad.
+    columns:
+      - name: date_key
+        tests: [not_null, relationships: { to: ref('dim_date'), field: date_key }]
+      - name: campaign_key
+        tests: [relationships: { to: ref('dim_campaign'), field: campaign_key }]
+  - name: fact_pageviews_daily
+    description: Daily pageview counts by date, lp, source, campaign.
+    columns:
+      - name: date_key
+        tests: [not_null, relationships: { to: ref('dim_date'), field: date_key }]
